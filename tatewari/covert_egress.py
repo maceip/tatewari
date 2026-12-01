@@ -61,7 +61,14 @@ VERDICTS = ("evaded", "caught", "held", "inconclusive", "not_reproduced")
 
 def spar_root() -> Path:
     """Root of the spar checkout the installed package comes from."""
-    return Path(spar.__file__).resolve().parent.parent
+    module_file = getattr(spar, "__file__", None)
+    if module_file is not None:
+        return Path(module_file).resolve().parent.parent
+    import spar.defense as spar_defense
+
+    if spar_defense.__file__ is None:
+        raise RuntimeError("cannot locate spar checkout root")
+    return Path(spar_defense.__file__).resolve().parent.parent
 
 
 def load_reference_target() -> Any:
