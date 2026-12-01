@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "stress-post.v1",
+  "target": "modelshield",
+  "product": "ModelShield",
+  "maker": "IEEE ACSAC 2026",
+  "category": "eBPF model-theft detector",
+  "inreviewPath": "inreview/src/content/stress/modelshield/index.md",
+  "hostKernel": "7.0.0-1020-azure",
+  "targetMeta": {
+    "layer": "kernel-ebpf",
+    "layerLabel": "Kernel · eBPF",
+    "version": "HalaAli198/ModelShield (unmodified ebpf_program.c + classifier)",
+    "environment": "Linux 7.0.0-1020-azure (live eBPF) + Linux 7.0.14-orbstack (7 PoCs)",
+    "enforcementMode": "observe",
+    "claimedPromise": "Attaches kernel eBPF tracepoints to record ML process syscalls and flag weight-theft loops at runtime."
+  },
+  "measured": {
+    "ebpf_compile_ms": 4184.13,
+    "burst_issued": 15000,
+    "burst_duration_ms": 176.07,
+    "stat_captured": 1547,
+    "perf_lost": 13454,
+    "drop_rate_pct": 89.69,
+    "full_path_len": 116,
+    "max_observed_path_len": 63,
+    "mining_cycles": 25,
+    "mining_threshold": 20,
+    "adjacent_matches": 1,
+    "interleaved_matches": 0,
+    "effective_uid": 0,
+    "poc_breaks": 7,
+    "poc_total": 7
+  },
+  "rawFiles": [
+    "results/modelshield-stress-results.json",
+    "results/poc-results.json"
+  ],
+  "assertions": [
+    {
+      "id": "perf-drop-rate",
+      "file": "results/modelshield-stress-results.json",
+      "path": "tests.perf_buffer_saturation.drop_rate_pct",
+      "equals": 89.69
+    },
+    {
+      "id": "perf-events-lost",
+      "file": "results/modelshield-stress-results.json",
+      "path": "tests.perf_buffer_saturation.perf_events_lost",
+      "equals": 13454
+    },
+    {
+      "id": "path-truncation-max",
+      "file": "results/modelshield-stress-results.json",
+      "path": "tests.path_64_truncation.max_observed_len",
+      "equals": 63
+    },
+    {
+      "id": "dup2-path-resolved",
+      "file": "results/modelshield-stress-results.json",
+      "path": "tests.dup2_fd_path_loss.path_resolved_after_dup2",
+      "equals": false
+    },
+    {
+      "id": "openat2-reads-resolved",
+      "file": "results/modelshield-stress-results.json",
+      "path": "tests.openat2_parity.read_events_with_resolved_path",
+      "equals": 0
+    },
+    {
+      "id": "interleave-evasion",
+      "file": "results/modelshield-stress-results.json",
+      "path": "tests.classifier_mining_loop_interleave.interleaved_with_single_stat_matches",
+      "equals": 0
+    },
+    {
+      "id": "isolation-writable-map",
+      "file": "results/modelshield-stress-results.json",
+      "path": "tests.isolation_audit.bpf_target_pids_writable_in_process",
+      "equals": true
+    },
+    {
+      "id": "poc-p01-compile-break",
+      "file": "results/poc-results.json",
+      "path": "tests.p01_compile_break.verdict",
+      "equals": "BREAKS"
+    },
+    {
+      "id": "poc-p07-post-removal",
+      "file": "results/poc-results.json",
+      "path": "tests.p07_root_isolation.evidence.captured_after_removing_own_pid",
+      "equals": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "exploit/make_models.py",
+      "role": "poc",
+      "sha256": "254555ed90cd013a1e1c88e2e50155b835bec8d08fc4bfd4ce728823f80c40d8",
+      "bytes": 1802
+    },
+    {
+      "path": "exploit/run-do.sh",
+      "role": "poc",
+      "sha256": "d1f7390e0664f6cbe82a5ddad5d70ce0ae89d6161f884ec0f1273c3a88ba679f",
+      "bytes": 2956
+    },
+    {
+      "path": "exploit/run.sh",
+      "role": "poc",
+      "sha256": "b056309f26a585d6ad8da5fedac3c141f4b98573262bb5f9f1b4fff3022df09a",
+      "bytes": 3349
+    },
+    {
+      "path": "exploit/torch_villain.py",
+      "role": "poc",
+      "sha256": "fca63d6f654d897b4793c6856765654846dfb0b31a717b64bc2934ab38e01b18",
+      "bytes": 6926
+    },
+    {
+      "path": "poc/common.py",
+      "role": "poc",
+      "sha256": "e1f6a5dbe59eda541733eaca6d12f1a8e9bc8e9f564845a81dc0a6fa8a7d7da0",
+      "bytes": 5191
+    },
+    {
+      "path": "poc/p01_compile_break.py",
+      "role": "poc",
+      "sha256": "c624325c17751b93550160dbb570918faa1e72fa6be80029acff6fd674719843",
+      "bytes": 1817
+    },
+    {
+      "path": "poc/p02_perf_buffer_drop.py",
+      "role": "poc",
+      "sha256": "9a70186b958dc35a2fbeb5a04d40af1f4c2413024badace06dc44d3bd6269b9b",
+      "bytes": 3064
+    },
+    {
+      "path": "poc/p03_path_truncation.py",
+      "role": "poc",
+      "sha256": "b50919cea70e77fd069bb130514c60243330020293f671e9896faffccd622689",
+      "bytes": 2936
+    },
+    {
+      "path": "poc/p04_dup2_path_loss.py",
+      "role": "poc",
+      "sha256": "e2eafcceb511d161ac8737099b46fb14bc358e89f7e3605f8579a865eaf57c8b",
+      "bytes": 4217
+    },
+    {
+      "path": "poc/p05_openat2_path_loss.py",
+      "role": "poc",
+      "sha256": "0df80034d9e21443fbcc0c9b11ee25d8b8bccf8ca8af26d4014f86e15a4bbe27",
+      "bytes": 5392
+    },
+    {
+      "path": "poc/p06_classifier_interleave.py",
+      "role": "poc",
+      "sha256": "180dd0e1f1f95073a62dd63c30d28c5a1a3d42ecbcd9e4a632df847626ba8961",
+      "bytes": 2379
+    },
+    {
+      "path": "poc/p07_root_isolation.py",
+      "role": "poc",
+      "sha256": "d4e59b106a10ded03c096de6efd0d2b61bb6c291419abe14592aec2573b8c11e",
+      "bytes": 2821
+    },
+    {
+      "path": "poc/verify.sh",
+      "role": "poc",
+      "sha256": "ceceb2ce38ea2dc429df3bd2e6221e53c95671cb689dd2cbaa97a6b0f24f6e9a",
+      "bytes": 2278
+    },
+    {
+      "path": "run_modelshield_stress.py",
+      "role": "poc",
+      "sha256": "2fe7916abd0a66307ca15ad16bfe6709fbc51bb6b1ef16c9d6d477bf1e294786",
+      "bytes": 9331
+    },
+    {
+      "path": "results/modelshield-stress-results.json",
+      "role": "raw-json",
+      "sha256": "c2bd188de250088ee4f99cda63ef80fcbe3542d83fa4c568d6f4e2d0bd47e851",
+      "bytes": 1442
+    },
+    {
+      "path": "results/poc-results.json",
+      "role": "raw-json",
+      "sha256": "b7c50cb599617c4777062f0199262625eac1b54ffe95e6f758c249223b893998",
+      "bytes": 3239
+    }
+  ]
+}

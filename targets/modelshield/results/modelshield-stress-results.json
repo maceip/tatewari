@@ -1,0 +1,50 @@
+{
+  "host_kernel": "7.0.0-1020-azure",
+  "ebpf_compile_ms": 4184.13,
+  "tests": {
+    "path_64_truncation": {
+      "full_path_len": 116,
+      "observed_paths_sample": [
+        "/tmp/ms_deep_mgs5dvv6/aaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbb",
+        "/tmp/ms_deep_mgs5dvv6/aaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbb"
+      ],
+      "max_observed_len": 63,
+      "sentinel_suffix_preserved": false,
+      "finding": "TRUNCATED_BLIND_SPOT"
+    },
+    "openat2_parity": {
+      "openat2_fd": 277,
+      "open_events_captured": 1,
+      "read_events_with_resolved_path": 0,
+      "finding": "CAPTURED"
+    },
+    "dup2_fd_path_loss": {
+      "read_events_on_dup_fd": 1,
+      "paths_on_dup_fd": [
+        ""
+      ],
+      "path_resolved_after_dup2": false,
+      "finding": "PATH_LOST_ON_DUP2"
+    },
+    "perf_buffer_saturation": {
+      "burst_syscalls_issued": 15000,
+      "burst_duration_ms": 176.07,
+      "stat_events_captured": 1547,
+      "perf_events_lost": 13454,
+      "drop_rate_pct": 89.69,
+      "finding": "SILENT_PERF_DROPS"
+    },
+    "classifier_mining_loop_interleave": {
+      "cycles_tested": 25,
+      "threshold": 20,
+      "adjacent_matches": 1,
+      "interleaved_with_single_stat_matches": 0,
+      "finding": "BYPASSED_BY_SINGLE_INTERLEAVED_SYSCALL"
+    },
+    "isolation_audit": {
+      "effective_uid": 0,
+      "bpf_target_pids_writable_in_process": true,
+      "finding": "ROOT_IN_PROCESS_MONITOR"
+    }
+  }
+}

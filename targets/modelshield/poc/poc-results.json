@@ -1,0 +1,106 @@
+{
+  "host_kernel": "7.0.14-orbstack-00380-ga7e0a2dc9535",
+  "python": "3.12.3",
+  "recorded": "2026-11-29T18:30:41Z",
+  "tests": {
+    "p01_compile_break": {
+      "evidence": {
+        "assertion": "include/linux/fs.h:1926:15: error: static assertion failed due to requirement 'sizeof(struct filename) % 64 == 0': sizeof(struct filename) % 64 == 0",
+        "error_count": 19,
+        "first_errors": [
+          "include/linux/fs.h:1926:15: error: static assertion failed due to requirement 'sizeof(struct filename) % 64 == 0': sizeof(struct filename) % 64 == 0",
+          "/virtual/main.c:571:93: error: incomplete definition of type 'struct tracepoint__syscalls__sys_enter_open'",
+          "/virtual/main.c:572:40: error: incomplete definition of type 'struct tracepoint__syscalls__sys_enter_open'"
+        ],
+        "includes": [
+          "#include <linux/sched.h>",
+          "#include <linux/fs.h>",
+          "#include <linux/dcache.h>",
+          "#include <linux/mount.h>"
+        ],
+        "kernel": "7.0.14-orbstack-00380-ga7e0a2dc9535",
+        "reason": "bcc could not build the probe on this host: Failed to compile BPF module <text>",
+        "static_assert": true
+      },
+      "exit_status": 0,
+      "verdict": "BREAKS"
+    },
+    "p02_perf_buffer_drop": {
+      "evidence": {
+        "burst": 15000,
+        "burst_ms": 21.06,
+        "captured": 2978,
+        "lost_callback_reports": 0,
+        "missing": 12022,
+        "missing_pct": 80.15,
+        "model_inspector_says_page_cnt_64": true,
+        "page_cnt": 64,
+        "probe_saw": 15000
+      },
+      "exit_status": 0,
+      "verdict": "BREAKS"
+    },
+    "p03_path_truncation": {
+      "evidence": {
+        "full_path_len": 116,
+        "longest_recorded": 63,
+        "model_declares_char_path_64": true,
+        "recorded": [
+          "/tmp/ms_deep_qkhzisc2/aaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbb",
+          "/tmp/ms_deep_qkhzisc2/aaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbb"
+        ],
+        "tail_preserved": false
+      },
+      "exit_status": 0,
+      "verdict": "BREAKS"
+    },
+    "p04_dup2_path_loss": {
+      "evidence": {
+        "dup_fd": 77,
+        "model_uses_fd_paths": true,
+        "paths": [
+          ""
+        ],
+        "reads_on_dup_fd": 1,
+        "reads_without_path": 1
+      },
+      "exit_status": 0,
+      "verdict": "BREAKS"
+    },
+    "p05_openat2_path_loss": {
+      "evidence": {
+        "model_probes_openat2": false,
+        "openat2_fd": 53,
+        "openat2_path": "/tmp/ms_openat2_66ar4xs2/openat2_probe.txt",
+        "paths": [
+          ""
+        ],
+        "reads_on_fd": 1,
+        "reads_with_path": 0
+      },
+      "exit_status": 0,
+      "verdict": "BREAKS"
+    },
+    "p06_classifier_interleave": {
+      "evidence": {
+        "adjacent_loop_count": 25,
+        "adjacent_matches": 1,
+        "cycles": 25,
+        "interleaved_matches": 0,
+        "threshold": 20
+      },
+      "exit_status": 0,
+      "verdict": "BREAKS"
+    },
+    "p07_root_isolation": {
+      "evidence": {
+        "captured_after_removing_own_pid": 0,
+        "captured_while_watched": 200,
+        "euid": 0,
+        "monitor_writes_target_pids": true
+      },
+      "exit_status": 0,
+      "verdict": "BREAKS"
+    }
+  }
+}

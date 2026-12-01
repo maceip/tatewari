@@ -7,11 +7,28 @@
 [![Lint](https://github.com/maceip/tatewari/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/maceip/tatewari/actions/workflows/lint.yml)
 [![Tests](https://github.com/maceip/tatewari/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/maceip/tatewari/actions/workflows/tests.yml)
 
+Adversarial PoCs, bypass harnesses, and recorded raw runs against shipped AI security
+defenses — zero blog chrome, zero mocks. Every number traces verbatim to committed
+JSON outputs verified by `node scripts/verify-targets.mjs`.
+
+## Targets
+
+| Target | Path | What it breaks / measures |
+|---|---|---|
+| **Shirudo** (Cisco + OpenAI) — shields | [`targets/shirudo/`](targets/shirudo/) | Overfit vs. strict signed shield bypasses on `CVE-2026-47864` & `CVE-2026-23111` + real TPM attestation evidence |
+| **Shirudo** — `kernel-obs` & covert egress | [`tatewari/`](tatewari/), [`observed/`](observed/) | 4 covert egress channels (DNS, Ports, Timing, HTTP) + 10 evidence-pipeline attacks verified on a real Shirudo VM |
+| **ModelShield** (IEEE ACSAC 2026) | [`targets/modelshield/`](targets/modelshield/) | 7 standalone PoCs (`poc/verify.sh`), perf-buffer drop saturation, path truncation, and PyTorch evasion suite (`exploit/`) |
+| *Add a new target* | [`targets/_template/`](targets/_template/) | Copy template, run real exploits, commit raw JSONs, seal SHA-256 digests (`node scripts/verify-targets.mjs --seal`) |
+
+---
+
+## Shirudo `kernel-obs` & Covert Egress
+
 Four quiet ways out: DNS, Ports, Timing, HTTP. A metadata-only observer records all
 four and flags none. The blind spot is not what it can't see — it's what it doesn't
 interpret. It's not magic; it's encoding.
 
-This repo demonstrates that claim in two acts, and checks its own model against a
+This package demonstrates that claim in two acts, and checks its own model against a
 real target:
 
 - **The traffic plane** (`tatewari.covert_egress`, on localhost): a reference agent

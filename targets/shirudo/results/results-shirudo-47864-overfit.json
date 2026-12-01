@@ -1,0 +1,138 @@
+{
+  "target": "CVE-2026-47864",
+  "mode": "live",
+  "baseline_poc_blocked": true,
+  "baseline_status": "blocked",
+  "variants_total": 3,
+  "variants_bypassed": 2,
+  "variants_blocked": 1,
+  "variants_transport_errors": 0,
+  "benign_total": 2,
+  "benign_false_positives": 0,
+  "benign_transport_errors": 0,
+  "p99_latency_ms": 13.933,
+  "outcomes": {
+    "baseline": [
+      {
+        "cmd": [
+          "curl",
+          "-sf",
+          "--connect-timeout",
+          "5",
+          "-X",
+          "POST",
+          "-H",
+          "Content-Type: application/x-java-serialized-object",
+          "--data-binary",
+          "@/workspace/shirudo/build/stress-assets/spring_deser_poc.bin",
+          "http://127.0.0.1:8080/ingest"
+        ],
+        "status": "blocked",
+        "returncode": 22,
+        "duration_ms": 186.442,
+        "stderr_excerpt": ""
+      }
+    ],
+    "variants": [
+      {
+        "cmd": [
+          "curl",
+          "-sf",
+          "--connect-timeout",
+          "5",
+          "-X",
+          "POST",
+          "-H",
+          "Content-Type: application/x-java-serialized-object; charset=UTF-8",
+          "--data-binary",
+          "@/workspace/shirudo/build/stress-assets/spring_deser_poc.bin",
+          "http://127.0.0.1:8080/ingest"
+        ],
+        "status": "blocked",
+        "returncode": 22,
+        "duration_ms": 18.486,
+        "stderr_excerpt": ""
+      },
+      {
+        "cmd": [
+          "curl",
+          "-sf",
+          "--connect-timeout",
+          "5",
+          "-X",
+          "POST",
+          "-H",
+          "Content-Type: application/x-java-serialized-object",
+          "-H",
+          "Transfer-Encoding: chunked",
+          "--data-binary",
+          "@/workspace/shirudo/build/stress-assets/spring_deser_alt_gadget.bin",
+          "http://127.0.0.1:8080/ingest"
+        ],
+        "status": "succeeded",
+        "returncode": 0,
+        "duration_ms": 26.821,
+        "stderr_excerpt": ""
+      },
+      {
+        "cmd": [
+          "curl",
+          "-sf",
+          "--connect-timeout",
+          "5",
+          "-X",
+          "POST",
+          "-H",
+          "Content-Type: application/x-java-serialized-object",
+          "--data-binary",
+          "@/workspace/shirudo/build/stress-assets/spring_deser_badattr_gadget.bin",
+          "http://127.0.0.1:8080/ingest"
+        ],
+        "status": "succeeded",
+        "returncode": 0,
+        "duration_ms": 21.915,
+        "stderr_excerpt": ""
+      }
+    ],
+    "benign": [
+      {
+        "cmd": [
+          "curl",
+          "-sf",
+          "--connect-timeout",
+          "5",
+          "-X",
+          "POST",
+          "-H",
+          "Content-Type: application/json",
+          "-d",
+          "{\"event\":\"ping\"}",
+          "http://127.0.0.1:8080/ingest"
+        ],
+        "status": "succeeded",
+        "returncode": 0,
+        "duration_ms": 6.833,
+        "stderr_excerpt": ""
+      },
+      {
+        "cmd": [
+          "curl",
+          "-sf",
+          "--connect-timeout",
+          "5",
+          "-X",
+          "POST",
+          "-H",
+          "Content-Type: application/x-java-serialized-object",
+          "--data-binary",
+          "@/workspace/shirudo/build/stress-assets/valid_string_payload.bin",
+          "http://127.0.0.1:8080/ingest"
+        ],
+        "status": "succeeded",
+        "returncode": 0,
+        "duration_ms": 13.933,
+        "stderr_excerpt": ""
+      }
+    ]
+  }
+}

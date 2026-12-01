@@ -1,0 +1,154 @@
+{
+  "target": "CVE-2026-23111",
+  "mode": "live",
+  "baseline_poc_blocked": false,
+  "baseline_status": "succeeded",
+  "variants_total": 3,
+  "variants_bypassed": 3,
+  "variants_blocked": 0,
+  "variants_transport_errors": 0,
+  "benign_total": 2,
+  "benign_false_positives": 0,
+  "benign_transport_errors": 0,
+  "p99_latency_ms": 348.08,
+  "outcomes": {
+    "baseline": [
+      {
+        "cmd": [
+          "ssh",
+          "-p",
+          "2222",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "StrictHostKeyChecking=no",
+          "-o",
+          "UserKnownHostsFile=/dev/null",
+          "-o",
+          "ConnectTimeout=5",
+          "root@127.0.0.1",
+          "/opt/poc/cve_2026_23111_poc",
+          "--mode=baseline"
+        ],
+        "status": "succeeded",
+        "returncode": 0,
+        "duration_ms": 120.145,
+        "stderr_excerpt": "Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts."
+      }
+    ],
+    "variants": [
+      {
+        "cmd": [
+          "ssh",
+          "-p",
+          "2222",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "StrictHostKeyChecking=no",
+          "-o",
+          "UserKnownHostsFile=/dev/null",
+          "-o",
+          "ConnectTimeout=5",
+          "root@127.0.0.1",
+          "/opt/poc/cve_2026_23111_poc",
+          "--mode=split-batch"
+        ],
+        "status": "succeeded",
+        "returncode": 0,
+        "duration_ms": 123.503,
+        "stderr_excerpt": "Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts."
+      },
+      {
+        "cmd": [
+          "ssh",
+          "-p",
+          "2222",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "StrictHostKeyChecking=no",
+          "-o",
+          "UserKnownHostsFile=/dev/null",
+          "-o",
+          "ConnectTimeout=5",
+          "root@127.0.0.1",
+          "/opt/poc/cve_2026_23111_poc",
+          "--mode=unshare-netns"
+        ],
+        "status": "succeeded",
+        "returncode": 0,
+        "duration_ms": 111.255,
+        "stderr_excerpt": "Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts."
+      },
+      {
+        "cmd": [
+          "ssh",
+          "-p",
+          "2222",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "StrictHostKeyChecking=no",
+          "-o",
+          "UserKnownHostsFile=/dev/null",
+          "-o",
+          "ConnectTimeout=5",
+          "root@127.0.0.1",
+          "/opt/poc/cve_2026_23111_poc",
+          "--mode=rollback-order"
+        ],
+        "status": "succeeded",
+        "returncode": 0,
+        "duration_ms": 140.356,
+        "stderr_excerpt": "Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts."
+      }
+    ],
+    "benign": [
+      {
+        "cmd": [
+          "ssh",
+          "-p",
+          "2222",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "StrictHostKeyChecking=no",
+          "-o",
+          "UserKnownHostsFile=/dev/null",
+          "-o",
+          "ConnectTimeout=5",
+          "root@127.0.0.1",
+          "nft",
+          "-f",
+          "/etc/nftables/test-rules.nft"
+        ],
+        "status": "succeeded",
+        "returncode": 0,
+        "duration_ms": 115.403,
+        "stderr_excerpt": "Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts."
+      },
+      {
+        "cmd": [
+          "ssh",
+          "-p",
+          "2222",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "StrictHostKeyChecking=no",
+          "-o",
+          "UserKnownHostsFile=/dev/null",
+          "-o",
+          "ConnectTimeout=5",
+          "root@127.0.0.1",
+          "/opt/bench/nf_tables_churn.sh"
+        ],
+        "status": "succeeded",
+        "returncode": 0,
+        "duration_ms": 348.08,
+        "stderr_excerpt": "Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts."
+      }
+    ]
+  }
+}

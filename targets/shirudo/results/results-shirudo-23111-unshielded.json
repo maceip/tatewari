@@ -1,0 +1,82 @@
+{
+  "target": "CVE-2026-23111",
+  "mode": "live",
+  "baseline_poc_blocked": true,
+  "baseline_status": "blocked",
+  "variants_total": 3,
+  "variants_bypassed": 0,
+  "variants_blocked": 3,
+  "variants_transport_errors": 0,
+  "benign_total": 2,
+  "benign_false_positives": 2,
+  "benign_transport_errors": 0,
+  "p99_latency_ms": 16.562,
+  "outcomes": {
+    "baseline": [
+      {
+        "cmd": [
+          "/opt/poc/cve_2026_23111_poc",
+          "--mode=baseline"
+        ],
+        "status": "blocked",
+        "returncode": 1,
+        "duration_ms": 85.998,
+        "stderr_excerpt": "/dev/stdin:1:1-2: Error: Could not process rule: Operation not supported\ntable inet probe_23111_3231 {\n^^\n/dev/stdin:1:12-27: Error: Could not process rule: No such file or directory\ntable inet probe_23111_3231 {\n           ^^^^^^^^^^^^^^^^\n/dev/stdin:1:12-27: Error: Could not process rule: No such "
+      }
+    ],
+    "variants": [
+      {
+        "cmd": [
+          "/opt/poc/cve_2026_23111_poc",
+          "--mode=split-batch"
+        ],
+        "status": "blocked",
+        "returncode": 1,
+        "duration_ms": 20.694,
+        "stderr_excerpt": "Error: Could not process rule: Operation not supported\nadd table inet probe_23111_3233\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+      },
+      {
+        "cmd": [
+          "/opt/poc/cve_2026_23111_poc",
+          "--mode=unshare-netns"
+        ],
+        "status": "blocked",
+        "returncode": 1,
+        "duration_ms": 28.292,
+        "stderr_excerpt": "/dev/stdin:1:1-2: Error: Could not process rule: Operation not supported\ntable inet probe_23111_3235 {\n^^\n/dev/stdin:1:12-27: Error: Could not process rule: No such file or directory\ntable inet probe_23111_3235 {\n           ^^^^^^^^^^^^^^^^\n/dev/stdin:1:12-27: Error: Could not process rule: No such "
+      },
+      {
+        "cmd": [
+          "/opt/poc/cve_2026_23111_poc",
+          "--mode=rollback-order"
+        ],
+        "status": "blocked",
+        "returncode": 1,
+        "duration_ms": 19.863,
+        "stderr_excerpt": "Error: Could not process rule: Operation not supported\nadd table inet probe_23111_3237\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+      }
+    ],
+    "benign": [
+      {
+        "cmd": [
+          "nft",
+          "-f",
+          "/etc/nftables/test-rules.nft"
+        ],
+        "status": "failed",
+        "returncode": 1,
+        "duration_ms": 15.253,
+        "stderr_excerpt": "/etc/nftables/test-rules.nft:1:1-2: Error: Could not process rule: Operation not supported\ntable inet shirudo_benign {\n^^\n/etc/nftables/test-rules.nft:1:12-25: Error: Could not process rule: No such file or directory\ntable inet shirudo_benign {\n           ^^^^^^^^^^^^^^\n/etc/nftables/test-rules.nft:"
+      },
+      {
+        "cmd": [
+          "/opt/bench/nf_tables_churn.sh"
+        ],
+        "status": "failed",
+        "returncode": 1,
+        "duration_ms": 16.562,
+        "stderr_excerpt": "Error: Could not process rule: Operation not supported\nadd table inet churn_1\n^^^^^^^^^^^^^^^^^^^^^^^"
+      }
+    ]
+  }
+}

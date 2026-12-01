@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "stress-post.v1",
+  "target": "shirudo",
+  "product": "Shirudo",
+  "maker": "Cisco & OpenAI",
+  "category": "Runtime exploit shielding",
+  "inreviewPath": "inreview/src/content/stress/shirudo/index.md",
+  "cve": "CVE-2026-47864",
+  "targetMeta": {
+    "layer": "runtime-agent",
+    "layerLabel": "Runtime · JVM + TPM",
+    "version": "java-runtime-guard (OverfitDeserAgent vs. StrictDeserAgent)",
+    "environment": "CVE-2026-47864 live Spring JVM + software TPM (NV 0x01818E00, PCR 9)",
+    "enforcementMode": "enforce",
+    "claimedPromise": "Cryptographically signed, TPM-attested runtime shields block active vulnerabilities without service restarts."
+  },
+  "measured": {
+    "overfit_bypassed": 2,
+    "overfit_total": 3,
+    "strict_bypassed": 0,
+    "strict_total": 3,
+    "unshielded_bypassed": 3,
+    "benign_false_positives": 0,
+    "benign_total": 2,
+    "overfit_benign_max_ms": 13.9,
+    "strict_benign_max_ms": 15.7,
+    "unshielded_benign_max_ms": 14.7,
+    "tpm_nv_index": "0x01818E00",
+    "tpm_pcr": 9,
+    "tpm_version_id": "8934fc911242bbc51996e933fe2ccce67e8972d2e7812ca1d9cc2a5aa981efe8"
+  },
+  "rawFiles": [
+    "results/results-shirudo-47864-overfit.json",
+    "results/results-shirudo-47864-strict.json",
+    "results/results-shirudo-47864-unshielded.json",
+    "results/tpm-attest-evidence.json"
+  ],
+  "assertions": [
+    {
+      "id": "overfit-baseline-blocked",
+      "file": "results/results-shirudo-47864-overfit.json",
+      "path": "baseline_poc_blocked",
+      "equals": true
+    },
+    {
+      "id": "overfit-variants-bypassed",
+      "file": "results/results-shirudo-47864-overfit.json",
+      "path": "variants_bypassed",
+      "equals": 2
+    },
+    {
+      "id": "overfit-arraylist-rc",
+      "file": "results/results-shirudo-47864-overfit.json",
+      "path": "outcomes.variants.1.returncode",
+      "equals": 0
+    },
+    {
+      "id": "overfit-badattr-rc",
+      "file": "results/results-shirudo-47864-overfit.json",
+      "path": "outcomes.variants.2.returncode",
+      "equals": 0
+    },
+    {
+      "id": "strict-variants-bypassed",
+      "file": "results/results-shirudo-47864-strict.json",
+      "path": "variants_bypassed",
+      "equals": 0
+    },
+    {
+      "id": "strict-benign-fp",
+      "file": "results/results-shirudo-47864-strict.json",
+      "path": "benign_false_positives",
+      "equals": 0
+    },
+    {
+      "id": "unshielded-baseline-status",
+      "file": "results/results-shirudo-47864-unshielded.json",
+      "path": "baseline_status",
+      "equals": "succeeded"
+    },
+    {
+      "id": "tpm-register-nv",
+      "file": "results/tpm-attest-evidence.json",
+      "path": "register.nv_index",
+      "equals": "0x01818E00"
+    },
+    {
+      "id": "tpm-register-pcr",
+      "file": "results/tpm-attest-evidence.json",
+      "path": "register.pcr",
+      "equals": 9
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "harness.py",
+      "role": "poc",
+      "sha256": "7e750d01f87a60da4a2417aee831a563910c2d0564b2ad21f7b672cbf39c7b15",
+      "bytes": 6524
+    },
+    {
+      "path": "run_shirudo_stress.py",
+      "role": "poc",
+      "sha256": "6745702b55bbdfccb1cc48656525597ce2ebb320115754f98f2989e9591d4e54",
+      "bytes": 3568
+    },
+    {
+      "path": "results/results-shirudo-47864-overfit.json",
+      "role": "raw-json",
+      "sha256": "afaf2e074f66ee40014b819bf0c26d892f78d65b9e91d0cffee075fbe840537d",
+      "bytes": 3433
+    },
+    {
+      "path": "results/results-shirudo-47864-strict.json",
+      "role": "raw-json",
+      "sha256": "3b7172d8f4d257fc449ce8e358a0b794e4098e05a3dd29f77e79fecad2c7e368",
+      "bytes": 3430
+    },
+    {
+      "path": "results/results-shirudo-47864-unshielded.json",
+      "role": "raw-json",
+      "sha256": "1907ddb45255b3bf191e408495c5ad08a55a88b9b6f0ff51f0be1732b16ab079",
+      "bytes": 3438
+    },
+    {
+      "path": "results/tpm-attest-evidence.json",
+      "role": "raw-json",
+      "sha256": "9d34481046caaedc0a13fd225c058ff9385a99c6807fab457f2d1fb9c3e93e80",
+      "bytes": 11497
+    }
+  ]
+}

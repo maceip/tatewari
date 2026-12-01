@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stress Post Evidence Summary (stress-post.v1)",
+  "description": "Domain-agnostic evidence contract for STRESS reviews (kernel modules, eBPF probes, runtime guards, LLMs, agent sandboxes, proxies, hardware TEEs).",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "target",
+    "product",
+    "maker",
+    "category",
+    "inreviewPath",
+    "targetMeta",
+    "measured",
+    "rawFiles",
+    "assertions",
+    "artifacts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "stress-post.v1",
+      "description": "Canonical Stress schema version enforced by verify-evidence.mjs and inreview's stress collection."
+    },
+    "target": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Slug matching targets/<target>/ and inreview/src/content/stress/<target>/index.md"
+    },
+    "product": { "type": "string" },
+    "maker": { "type": "string" },
+    "category": { "type": "string" },
+    "inreviewPath": {
+      "type": "string",
+      "pattern": "^inreview/src/content/stress/[a-z0-9-]+/index\\.md$"
+    },
+    "targetMeta": {
+      "type": "object",
+      "required": ["layer", "layerLabel", "version", "environment", "enforcementMode", "claimedPromise"],
+      "properties": {
+        "layer": {
+          "type": "string",
+          "enum": [
+            "kernel-ebpf",
+            "runtime-agent",
+            "llm-model",
+            "guardrail",
+            "network-proxy",
+            "hardware-tee",
+            "api-service"
+          ]
+        },
+        "layerLabel": { "type": "string" },
+        "version": { "type": "string" },
+        "environment": { "type": "string" },
+        "enforcementMode": {
+          "type": "string",
+          "enum": ["enforce", "observe", "attest", "filter"]
+        },
+        "claimedPromise": { "type": "string" }
+      }
+    },
+    "measured": {
+      "type": "object",
+      "description": "Normalized key metrics extracted verbatim from rawFiles"
+    },
+    "rawFiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "assertions": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Machine-verified raw JSON path assertions checked by verify-evidence.mjs",
+      "items": {
+        "type": "object",
+        "required": ["file", "path", "equals"],
+        "properties": {
+          "id": { "type": "string" },
+          "file": { "type": "string" },
+          "path": { "type": "string" },
+          "equals": {}
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 2,
+      "description": "SHA-256 tamper-evident manifest covering every committed PoC and raw JSON artifact (generated via verify-evidence.mjs --seal)",
+      "items": {
+        "type": "object",
+        "required": ["path", "role", "sha256", "bytes"],
+        "properties": {
+          "path": { "type": "string" },
+          "role": { "type": "string", "enum": ["poc", "raw-json"] },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

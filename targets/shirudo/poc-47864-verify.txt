@@ -1,0 +1,10 @@
+-------------------------------------------------------------
+CVE-2026-47864 Spring deserialization remote code execution
+-------------------------------------------------------------
+http status   200
+marker text   PWNED-by-CVE-2026-47864
+verdict       FIRED
+http status   200
+marker text   PWNED-by-CVE-2026-47864
+verdict       FIRED
+-------------------------------------------------------------
