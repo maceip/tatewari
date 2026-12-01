@@ -1,6 +1,8 @@
+<p align="center">
+  <img src="assets/tatewari-avatar.jpg" width="360" alt="tatewari (盾割り剣)" />
+</p>
 
 <img width="1920" height="600" alt="green_ice_banner_1920x600_vibrantred_fixed" src="https://github.com/user-attachments/assets/cac5c8d1-ffe9-4e72-9f8c-f380739a64fd" />
-
 
 # tatewari
 
